@@ -1,0 +1,10 @@
+documentation:
+  - changed-files:
+    - any-glob-to-any-file: 
+      - '**/*.md'
+      - 'docs/**'
+
+github-files:
+  - changed-files:
+    - any-glob-to-any-file: '.github/**'
+

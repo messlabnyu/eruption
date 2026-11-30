@@ -61,7 +61,7 @@ lava = "pyroclastic.lava:main"
 
 [project.urls]
 Homepage = "https://github.com/messlabnyu/eruption"
-Source = "https://github.com/messlabnyu/eruptiona"
+Source = "https://github.com/messlabnyu/eruption"
 Tracker = "https://github.com/messlabnyu/eruption/issues"
 Documentation = "https://github.com/messlabnyu/eruption/wiki/LAVA-Exploit-Page"
 Download = "https://github.com/messlabnyu/eruption/releases/latest"
