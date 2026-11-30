@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.pytest.ini_options]
+# Add both 'src' (for your code) and 'tests' (for generated lava_pb2)
+pythonpath = [
+    "python/src",
+    "python/tests",
+]
+
+# Optional: Add this to see your debug prints automatically without typing -s
+addopts = "-s"
+
+[tool.setuptools.packages.find]
+where = ["eruption/src"]
+include = ["eruption", "eruption.*"]
+
+[tool.coverage.run]
+branch = true
+source = ["eruption/src"]
+relative_files = true
+
+[project]
+name = "eruption"
+dynamic = ["version"]
+description = "Python Interface for LAVA, explicitly for creating exploits from LAVA bugs"
+readme = "README.md"
+authors = [
+    { name = "Andrew Quijano", email = "andrew.quijano@nyu.edu" },
+]
+keywords = ["lava", "exploit", "bug-injection", "fuzzing", "dynamic-analysis"]
+requires-python = ">=3.10, <3.14"
+dependencies = [
+    "pyroclastic",
+]
+license = "GPL-2.0"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Topic :: Security",
+    "Topic :: Software Development :: Bug Tracking",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: Console",
+    "Natural Language :: English"
+]
+[project.scripts]
+lava = "pyroclastic.lava:main"
+
+[project.urls]
+Homepage = "https://github.com/messlabnyu/eruption"
+Source = "https://github.com/messlabnyu/eruption"
+Tracker = "https://github.com/messlabnyu/eruption/issues"
+Documentation = "https://github.com/messlabnyu/eruption/wiki/LAVA-Exploit-Page"
+Download = "https://github.com/messlabnyu/eruption/releases/latest"
